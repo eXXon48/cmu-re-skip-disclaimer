@@ -15,6 +15,6 @@
 +    framework.sendEventToMmui(this.uiaId, "Timeout"); // cmu-re: answer the disclaimer at once
 +    this._disclaimerTime.whenStarted = Date.now(); // cmu-re: keep the stock retry in case the Timeout is lost
 +    this._disclaimerTime.timeoutId = setTimeout(this._disclaimerTimedout.bind(this), 3500); return;
-
+ 
      if (this._disclaimerTime.reset)
      {
