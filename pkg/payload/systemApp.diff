@@ -8,11 +8,13 @@
              "displayedFunction" : this._displayedDisclaimer.bind(this),
              "noLongerDisplayedFunction" : this._noLongerDisplayedDisclaimer.bind(this),
              "contextOutFunction": this._displayedDisclaimerOut.bind(this),
-@@ -2476,6 +2477,7 @@ systemApp.prototype._displayOffUserActivity = function(controlRef, appData, para
+@@ -2476,6 +2477,9 @@ systemApp.prototype._displayOffUserActivity = function(controlRef, appData, para
  systemApp.prototype._displayedDisclaimer = function()
  {
      framework.sendEventToMmui("system", "DisposeIntroVideo");
-+    framework.sendEventToMmui(this.uiaId, "Timeout"); return; // cmu-re: skip the disclaimer timer
- 
++    framework.sendEventToMmui(this.uiaId, "Timeout"); // cmu-re: answer the disclaimer at once
++    this._disclaimerTime.whenStarted = Date.now(); // cmu-re: keep the stock retry in case the Timeout is lost
++    this._disclaimerTime.timeoutId = setTimeout(this._disclaimerTimedout.bind(this), 3500); return;
+
      if (this._disclaimerTime.reset)
      {
