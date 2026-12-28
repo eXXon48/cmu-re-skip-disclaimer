@@ -6,7 +6,7 @@ Answers the start-up safety disclaimer at once, so it is never painted and the H
 
 ## Why
 
-At every start MMUI shows the safety disclaimer and the GUI runs a fixed 3.5 s timer before it answers `Timeout`; the Home screen comes in the same millisecond as that answer. The 3.5 s are a pure wait. This package answers at once and never paints the template. The boot animation still ends properly (`DisposeIntroVideo` is still sent), and MMUI still drives the context: the GUI only answers sooner.
+At every start MMUI shows the safety disclaimer and the GUI runs a fixed 3.5 s timer before it answers `Timeout`; the Home screen comes in the same millisecond as that answer. The 3.5 s are a pure wait. This package answers at once and never paints the template. The boot animation stays on screen until the Home screen covers it: `DisposeIntroVideo`, which makes MMUI stop the animation, is sent when the disclaimer context ends. MMUI still drives the context: the GUI only answers sooner.
 
 ## What it changes
 
