@@ -1,20 +1,34 @@
 --- a/systemApp.js
 +++ b/systemApp.js
-@@ -334,6 +334,7 @@ systemApp.prototype.appInit = function()
+@@ -334,6 +334,12 @@
                      text1Id : 'DisclaimerText',     
                  }
              },
++            "properties" : { // cmu-re: the boot video stays on screen until Home covers it
++                "visibleSurfaces" : ["TRANLOGO_SURFACE", "TRANLOGOEND_SURFACE"],
++                "statusBarVisible" : false,
++                "customBgImage" : "common/images/FullTransparent.png",
++            },
 +            "readyFunction" : function () { this._currentContextTemplate.divElt.style.visibility = "hidden"; }.bind(this), // cmu-re: never paint the disclaimer
              "displayedFunction" : this._displayedDisclaimer.bind(this),
              "noLongerDisplayedFunction" : this._noLongerDisplayedDisclaimer.bind(this),
              "contextOutFunction": this._displayedDisclaimerOut.bind(this),
-@@ -2476,6 +2477,9 @@ systemApp.prototype._displayOffUserActivity = function(controlRef, appData, para
+@@ -2475,7 +2481,9 @@
+ 
  systemApp.prototype._displayedDisclaimer = function()
  {
-     framework.sendEventToMmui("system", "DisposeIntroVideo");
+-    framework.sendEventToMmui("system", "DisposeIntroVideo");
 +    framework.sendEventToMmui(this.uiaId, "Timeout"); // cmu-re: answer the disclaimer at once
 +    this._disclaimerTime.whenStarted = Date.now(); // cmu-re: keep the stock retry in case the Timeout is lost
 +    this._disclaimerTime.timeoutId = setTimeout(this._disclaimerTimedout.bind(this), 3500); return;
  
      if (this._disclaimerTime.reset)
      {
+@@ -2540,6 +2548,7 @@
+ 
+ systemApp.prototype._noLongerDisplayedDisclaimer = function()
+ {
++    framework.sendEventToMmui("system", "DisposeIntroVideo"); // cmu-re: MMUI ends the boot video here, the next screen is up
+     // Note: The template is transitioning away either because of a Timeout, the user hit OK or an interrupting context change.
+ 
+     var elapsed = Date.now() - this._disclaimerTime.whenStarted;
